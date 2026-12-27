@@ -6,113 +6,34 @@
 <meta name="theme-color" content="#030207">
 <title>LILY LOVE</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030207}
-body{min-height:100dvh}canvas{display:block;width:100vw;height:100dvh}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030207;color:#fff}
+body{min-height:100dvh;font-family:Georgia,'Times New Roman',serif}
+.scene{position:relative;width:100%;height:100dvh;min-height:100%;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#25101f 0%,#0b0610 42%,#030207 78%)}
+.art{position:absolute;inset:8% 4% 12%;display:grid;place-items:center;z-index:-1}
+.art img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 0 18px rgba(255,154,207,.34)) drop-shadow(0 0 42px rgba(255,118,184,.18));animation:appear 2s ease both,glow 5s ease-in-out 2s infinite}
+.title{position:absolute;top:5.5%;left:0;width:100%;text-align:center;font-size:clamp(12px,3vw,18px);letter-spacing:.42em;color:#ffe4f1;text-shadow:0 0 12px #ff8fc5,0 0 28px #ff8fc5;opacity:.92}
+.words{position:absolute;left:0;right:0;bottom:9%;overflow:hidden;white-space:nowrap;color:rgba(255,226,240,.9);font-size:clamp(12px,3.2vw,19px);letter-spacing:.23em;text-shadow:0 0 9px #ff91c4,0 0 22px #ff65ae;animation:softPulse 4s ease-in-out infinite}
+.words span{display:inline-block;padding-left:100%;animation:flow 22s linear infinite}
+.names{position:absolute;bottom:4%;left:0;right:0;text-align:center;color:rgba(255,204,226,.82);font-size:clamp(10px,2.4vw,14px);letter-spacing:.3em;text-shadow:0 0 12px #ff8fc5}
+.sparkles{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,221,238,.8) 0 1px,transparent 1.8px),radial-gradient(circle,rgba(255,165,208,.65) 0 1px,transparent 2px);background-size:113px 127px,173px 191px;background-position:12px 19px,71px 83px;opacity:.28;animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes flow{to{transform:translateX(-100%)}}
+@keyframes appear{from{opacity:0;transform:scale(.94);filter:blur(8px)}to{opacity:1;transform:scale(1);filter:drop-shadow(0 0 18px rgba(255,154,207,.34)) drop-shadow(0 0 42px rgba(255,118,184,.18))}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 16px rgba(255,154,207,.28)) drop-shadow(0 0 38px rgba(255,118,184,.14))}50%{filter:drop-shadow(0 0 25px rgba(255,154,207,.5)) drop-shadow(0 0 58px rgba(255,118,184,.25))}}
+@keyframes softPulse{0%,100%{opacity:.68}50%{opacity:1}}
+@keyframes twinkle{from{opacity:.12}to{opacity:.42}}
+@media(max-height:560px){.art{inset:8% 18% 13%}.words{bottom:7%}.names{bottom:2%}}
 </style>
 </head>
 <body>
-<canvas id="garden" aria-label="Three open lilies made from flowing words"></canvas>
-<script>
-(()=>{
-const canvas=document.getElementById('garden'),ctx=canvas.getContext('2d');
-let w=0,h=0,dpr=1,unit=0;
-const phrase='I LOVE YOU, MY HEART   ';
-const flowers=[
- {x:.50,y:.285,len:.145,spread:1.00,angle:0,main:true},
- {x:.275,y:.375,len:.112,spread:.82,angle:-.27},
- {x:.725,y:.375,len:.112,spread:.82,angle:.27}
-];
-function pathPetal(g,len,wide){
- g.beginPath();g.moveTo(0,0);
- g.bezierCurveTo(-wide*.20,-len*.24,-wide*.52,-len*.70,0,-len);
- g.bezierCurveTo(wide*.52,-len*.70,wide*.20,-len*.24,0,0);g.closePath();
-}
-function drawTextInside(path,box,seed,t){
- ctx.save();ctx.clip(path);
- const fs=Math.max(6.2,unit*.016),line=Math.max(5.2,fs*.78);
- ctx.font='600 '+fs+'px Georgia,serif';ctx.textBaseline='middle';
- ctx.shadowColor='rgba(255,154,207,.92)';ctx.shadowBlur=8;
- const width=ctx.measureText(phrase).width;
- for(let y=box.y;y<box.y+box.h;y+=line){
-  const shift=((t*.024+seed*.19+y*.002)*width)%width;
-  for(let x=box.x-width+shift;x<box.x+box.w+width;x+=width){
-   ctx.fillStyle='rgba(255,224,240,.92)';ctx.fillText(phrase,x,y);
-  }
- }
- ctx.restore();
-}
-function drawPetal(f,index,t){
- const a=index*Math.PI/3-Math.PI/2+f.angle;
- const len=unit*f.len*f.spread*(index%2===0?1:.91);
- const wide=len*(f.main?.43:.47);
- ctx.save();ctx.translate(w*f.x,h*f.y);ctx.rotate(a);
- const p=new Path2D();p.moveTo(0,0);
- p.bezierCurveTo(-wide*.20,-len*.24,-wide*.52,-len*.70,0,-len);
- p.bezierCurveTo(wide*.52,-len*.70,wide*.20,-len*.24,0,0);p.closePath();
- // Each tepal gets its own text clipping region, preserving the six-petal silhouette.
- drawTextInside(p,{x:-wide*.62,y:-len-2,w:wide*1.24,h:len+4},index+f.x*10,t);
- ctx.save();ctx.clip(p);ctx.strokeStyle='rgba(255,187,220,.22)';ctx.lineWidth=1;
- ctx.beginPath();ctx.moveTo(0,-len*.06);ctx.quadraticCurveTo(wide*.06,-len*.55,0,-len*.91);ctx.stroke();ctx.restore();
- ctx.restore();
-}
-function drawLeaf(x,y,angle,len,t,seed){
- ctx.save();ctx.translate(x,y);ctx.rotate(angle);
- const wide=len*.32,p=new Path2D();p.moveTo(0,0);
- p.bezierCurveTo(len*.30,-len*.18,len*.76,-len*.10,len,-len*.02);
- p.bezierCurveTo(len*.70,len*.13,len*.26,len*.12,0,0);p.closePath();
- drawTextInside(p,{x:-2,y:-len*.22,w:len+4,h:len*.42},seed,t);
- ctx.restore();
-}
-function drawStem(x,y,endX,endY,bend,t,seed){
- ctx.save();
- const p=new Path2D();p.moveTo(x,y);p.bezierCurveTo(x+bend,y+(endY-y)*.34,endX-bend,endY-(endY-y)*.34,endX,endY);
- // Build a narrow ribbon around the stem curve so text itself makes its shape.
- const q=new Path2D();q.moveTo(x- unit*.007,y);
- q.bezierCurveTo(x+bend-unit*.007,y+(endY-y)*.34,endX-bend-unit*.007,endY-(endY-y)*.34,endX-unit*.007,endY);
- q.lineTo(endX+unit*.007,endY);
- q.bezierCurveTo(endX-bend+unit*.007,endY-(endY-y)*.34,x+bend+unit*.007,y+(endY-y)*.34,x+unit*.007,y);q.closePath();
- drawTextInside(q,{x:Math.min(x,endX)-unit*.02,y:y-2,w:Math.abs(endX-x)+unit*.04,h:endY-y+4},seed,t);
- ctx.restore();
-}
-function drawFlower(f,t){
- const cx=w*f.x,cy=h*f.y;
- // Back petals first, then front petals, all independently clipped.
- [0,2,4,1,3,5].forEach(i=>drawPetal(f,i,t));
- ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
- ctx.shadowColor='#ffacd3';ctx.shadowBlur=16;ctx.fillStyle='rgba(255,245,250,.98)';
- const word=f.main?'LOVE':(f.x<.5?'BABY':'LOLITA');
- ctx.font='bold '+(f.main?unit*.031:unit*.022)+'px Georgia,serif';
- ctx.fillText(word,cx,cy-unit*.015);ctx.restore();
- // Small luminous center, not a closed bud.
- ctx.save();ctx.shadowColor='#ffd4e9';ctx.shadowBlur=14;ctx.fillStyle='#ffe9f3';
- ctx.beginPath();ctx.arc(cx,cy,Math.max(1.8,unit*.004),0,Math.PI*2);ctx.fill();ctx.restore();
-}
-function resize(){
- dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;unit=Math.min(w,h);
- canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
- ctx.setTransform(dpr,0,0,dpr,0,0);
-}
-function frame(now){
- const t=now/1000;ctx.clearRect(0,0,w,h);
- // Stems and leaves are separate text-built shapes below the blooms.
- drawStem(w*.50,h*.34,w*.50,h*.91,unit*.018,t,1);
- drawStem(w*.275,h*.43,w*.43,h*.91,unit*.02,t,2);
- drawStem(w*.725,h*.43,w*.57,h*.91,-unit*.02,t,3);
- drawLeaf(w*.47,h*.66,-.42,unit*.22,t,4);
- drawLeaf(w*.53,h*.74,Math.PI+.35,unit*.23,t,5);
- drawLeaf(w*.405,h*.57,-.18,unit*.17,t,6);
- drawLeaf(w*.595,h*.59,Math.PI+.18,unit*.17,t,7);
- flowers.forEach(f=>drawFlower(f,t));
- // Fine drifting sparks around the bouquet.
- for(let i=0;i<24;i++){
-  const x=(i*83.7+t*8)%w,y=(i*137.1+t*13)%h;
-  const a=.12+.18*(.5+.5*Math.sin(t*1.7+i));
-  ctx.fillStyle='rgba(255,204,229,'+a+')';ctx.beginPath();ctx.arc(x,y,1,0,Math.PI*2);ctx.fill();
- }
- requestAnimationFrame(frame);
-}
-addEventListener('resize',resize,{passive:true});resize();requestAnimationFrame(frame);
-})();
-</script>
+<main class="scene">
+  <div class="art">
+    <img src="https://i.pinimg.com/736x/4c/fe/50/4cfe5070a92e72b0f36347f659e4ef1f.jpg" alt="Lily bouquet illustration" fetchpriority="high">
+  </div>
+  <div class="sparkles" aria-hidden="true"></div>
+  <div class="title">LILY LOVE</div>
+  <div class="words"><span>I LOVE YOU, MY HEART&nbsp;&nbsp; ✦ &nbsp;&nbsp;I LOVE YOU, MY HEART&nbsp;&nbsp; ✦ &nbsp;&nbsp;</span></div>
+  <div class="names">LOVE&nbsp;&nbsp; · &nbsp;&nbsp;BABY&nbsp;&nbsp; · &nbsp;&nbsp;LOLITA</div>
+</main>
 </body>
 </html>
