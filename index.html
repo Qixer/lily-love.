@@ -15,8 +15,8 @@ body{font-family:Georgia,serif}
 .footer{bottom:max(25px,env(safe-area-inset-bottom));font:10px Arial,sans-serif;letter-spacing:.32em;color:#f2c5dc;text-shadow:0 0 10px #ff6eae}
 .art{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);width:min(100vw,680px);height:min(82svh,790px);animation:appear 2s ease both}
 svg{width:100%;height:100%;overflow:visible}
-.petal-text{font:600 10px Georgia,serif;letter-spacing:1.15px;fill:#fff4fa;filter:url(#glow);opacity:.96}
-.petal-text.pink{fill:#ffabd0}
+.petal-text{font:600 11px Georgia,serif;letter-spacing:1.25px;fill:#fff4fa;filter:url(#glow);opacity:.98}
+.petal-text.pink{fill:#ffabd0}.petal-text.rose{fill:#ffd0e5;opacity:.9}
 .leaf-text{font:600 8px Georgia,serif;letter-spacing:.8px;fill:#f4c8dd;filter:url(#soft)}
 .center-word{font:700 16px Georgia,serif;letter-spacing:2px;fill:#fff8fc;text-anchor:middle;filter:url(#glow)}
 .vein{fill:none;stroke:#ffb1d5;stroke-opacity:.35;stroke-width:1}
@@ -44,64 +44,21 @@ svg{width:100%;height:100%;overflow:visible}
 </main>
 <script>
 (()=>{
-const NS='http://www.w3.org/2000/svg',svg=document.getElementById('garden'),root=document.getElementById('flowers');
-let clipId=0;
+const NS='http://www.w3.org/2000/svg',svg=document.getElementById('garden'),root=document.getElementById('flowers');let clipId=0;
 function el(tag,attrs,parent=root){const n=document.createElementNS(NS,tag);Object.entries(attrs||{}).forEach(([k,v])=>n.setAttribute(k,v));parent.appendChild(n);return n}
-function polygonFor(cx,cy,angle,len,width,curve=0){
- const a=angle*Math.PI/180,ux=Math.sin(a),uy=-Math.cos(a),vx=Math.cos(a),vy=Math.sin(a),pts=[];
- for(let i=0;i<=32;i++){const t=i/32,h=Math.pow(Math.sin(Math.PI*t),.78)*width,bulge=Math.sin(Math.PI*t)*curve;pts.push([cx+ux*t*len+vx*(bulge-h),cy+uy*t*len+vy*(bulge-h)])}
- for(let i=32;i>=0;i--){const t=i/32,h=Math.pow(Math.sin(Math.PI*t),.78)*width,bulge=Math.sin(Math.PI*t)*curve;pts.push([cx+ux*t*len+vx*(bulge+h),cy+uy*t*len+vy*(bulge+h)])}
- return pts
-}
-function clipText(points,kind,seed){
- const id='shape'+(++clipId),defs=svg.querySelector('defs'),cp=el('clipPath',{id,clipPathUnits:'userSpaceOnUse'},defs);
- el('polygon',{points:points.map(p=>p.join(',')).join(' ')},cp);
- const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
- const g=el('g',{'clip-path':'url(#'+id+')'});
- const step=kind==='leaf'?9:10.5,phrase=kind==='leaf'?'I LOVE YOU  •  MY HEART  •  ':'I LOVE YOU, MY HEART  ✧  ';
- let row=0;
- for(let y=minY+step/2;y<maxY;y+=step){
-  const t=el('text',{x:minX-4,y:y+3,class:kind==='leaf'?'leaf-text':'petal-text'+((row+seed)%3===0?' pink':'')},g);
-  t.textContent=phrase.repeat(Math.ceil((maxX-minX)/95)+3);
-  t.style.animation='flow '+(4.5+(seed%4)*.6)+'s ease-in-out '+(-row*.11)+'s infinite alternate';
-  row++;
- }
-}
-function leaf(cx,cy,angle,len,width,seed){
- const pts=polygonFor(cx,cy,angle,len,width,0);clipText(pts,'leaf',seed);
- const a=angle*Math.PI/180,ex=cx+Math.sin(a)*len*.88,ey=cy-Math.cos(a)*len*.88;
- el('path',{d:'M '+cx+' '+cy+' Q '+((cx+ex)/2)+' '+((cy+ey)/2-5)+' '+ex+' '+ey,class:'vein'});
-}
-function stem(x1,y1,x2,y2,seed){
- const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,pts=[];
- for(let i=0;i<=20;i++){const t=i/20,w=5+Math.sin(Math.PI*t)*3;pts.push([x1+dx*t+nx*w,y1+dy*t+ny*w])}
- for(let i=20;i>=0;i--){const t=i/20,w=5+Math.sin(Math.PI*t)*3;pts.push([x1+dx*t-nx*w,y1+dy*t-ny*w])}
- clipText(pts,'leaf',seed);
-}
+function petalPoints(cx,cy,angle,len,width,bend=0){const a=angle*Math.PI/180,ux=Math.sin(a),uy=-Math.cos(a),vx=Math.cos(a),vy=Math.sin(a),left=[],right=[];for(let i=0;i<=40;i++){const t=i/40,bulge=Math.sin(Math.PI*t)*bend,w=Math.pow(Math.sin(Math.PI*t),.72)*width,x=cx+ux*t*len+vx*bulge,y=cy+uy*t*len+vy*bulge;left.push([x-vx*w,y-vy*w]);right.push([x+vx*w,y+vy*w])}return left.concat(right.reverse())}
+function textShape(points,seed,layer){const id='petal'+(++clipId),defs=svg.querySelector('defs'),cp=el('clipPath',{id,clipPathUnits:'userSpaceOnUse'},defs);el('polygon',{points:points.map(p=>p.join(',')).join(' ')},cp);const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),g=el('g',{'clip-path':'url(#'+id+')'}),step=layer===0?10:9.2,phrase=layer===0?'I LOVE YOU, MY HEART  ✧  ':'MY HEART  •  I LOVE YOU  ✧  ';let row=0;for(let y=minY+step/2;y<maxY;y+=step){const t=el('text',{x:minX-8,y:y+3,class:'petal-text'+((row+seed)%4===0?' pink':(row+seed)%4===2?' rose':'')},g);t.textContent=phrase.repeat(Math.ceil((maxX-minX)/105)+4);t.style.animation='flow '+(4.2+(seed%4)*.55)+'s ease-in-out '+(-row*.1)+'s infinite alternate';row++}}
 function flower(cx,cy,scale,lean,seed,label){
- const angles=[-142,-98,-54,54,98,142],lens=[126,158,190,190,158,126],widths=[31,36,43,43,36,31];
- // Petals radiate out from the throat like a real open lily, rather than forming a stack of parallel stripes.
- angles.forEach((base,i)=>{
-  const ang=base+lean,pts=polygonFor(cx,cy,ang,lens[i]*scale,widths[i]*scale,Math.sign(base)*8*scale);
-  clipText(pts,'petal',seed+i);
- });
- // Small central throat and stamens
- el('ellipse',{cx,cy,rx:19*scale,ry:12*scale,fill:'#ffb2d5','fill-opacity':'.12',stroke:'#ffd8e9','stroke-opacity':'.45'});
- const word=el('text',{x:cx,y:cy+5*scale,class:'center-word','font-size':16*scale});word.textContent=label;
- for(let i=-1;i<=1;i++){
-  const sx=cx+i*7*scale,sy=cy-8*scale;
-  el('path',{d:'M '+sx+' '+sy+' q '+(i*5)+' -17 '+(i*8)+' -27',class:'vein'});
-  el('circle',{cx:sx+i*8*scale,cy:sy-27*scale,r:2.4*scale,fill:'#ffe4f0',filter:'url(#glow)'});
- }
- stem(cx,cy+18*scale,cx+lean*.12,706,seed+20);
- leaf(cx-2*scale,cy+160*scale,lean>0?-58:-122,150*scale,18*scale,seed+21);
- leaf(cx+3*scale,cy+230*scale,lean>0?36:144,132*scale,16*scale,seed+22);
+ const outer=[[-145,174,36],[-96,204,43],[-48,190,42],[48,190,42],[96,204,43],[145,174,36]];
+ outer.forEach(([a,l,w],i)=>textShape(petalPoints(cx,cy,a+lean,l*scale,w*scale,(i<3?-1:1)*9*scale),seed+i,0));
+ const inner=[[-132,132,27],[-82,158,31],[-38,148,30],[38,148,30],[82,158,31],[132,132,27]];
+ inner.forEach(([a,l,w],i)=>textShape(petalPoints(cx,cy-5*scale,a+lean*.7,l*scale,w*scale,(i<3?-1:1)*6*scale),seed+10+i,1));
+ el('ellipse',{cx,cy,rx:22*scale,ry:15*scale,fill:'#ff9fc9','fill-opacity':'.18',stroke:'#ffe1ef','stroke-opacity':'.65','stroke-width':1.2,filter:'url(#glow)'});
+ const word=el('text',{x:cx,y:cy+5*scale,class:'center-word','font-size':15*scale});word.textContent=label;
+ for(let i=-2;i<=2;i++){const x=cx+i*7*scale;el('path',{d:'M '+x+' '+(cy+8*scale)+' q '+(i*5)+' '+(17*scale)+' '+(i*9)+' '+(28*scale),fill:'none',stroke:'#ffd5e7','stroke-opacity':'.34','stroke-width':1})}
 }
-flower(158,345,.72,-9,4,'BABY');
-flower(442,345,.72,9,14,'LOLITA');
-flower(300,270,1,0,24,'LOVE');
-const scene=document.querySelector('.scene');
-for(let i=0;i<22;i++){const p=document.createElement('i');p.className='particle';p.style.left=(7+(i*37)%86)+'%';p.style.top=(12+(i*53)%75)+'%';p.style.animationDelay=(-i*.43)+'s';p.style.animationDuration=(3+(i%5)*.8)+'s';scene.appendChild(p)}
+flower(155,355,.88,-8,4,'BABY');flower(445,355,.88,8,14,'LOLITA');flower(300,285,1.12,0,24,'LOVE');
+const scene=document.querySelector('.scene');for(let i=0;i<22;i++){const p=document.createElement('i');p.className='particle';p.style.left=(7+(i*37)%86)+'%';p.style.top=(12+(i*53)%75)+'%';p.style.animationDelay=(-i*.43)+'s';p.style.animationDuration=(3+(i%5)*.8)+'s';scene.appendChild(p)}
 })();
 </script>
 </body></html>
