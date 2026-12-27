@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050307">
+<meta name="description" content="LILY LOVE — a glowing bouquet made entirely of words.">
+<title>LILY LOVE</title>
+<style>
+:root{color-scheme:dark;--pink:#ffb8dc;--white:#fff4fb}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050307}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--white)}
+main{position:relative;width:100%;height:100%;min-height:100svh;background:radial-gradient(ellipse at 50% 45%,#1b0b1a 0%,#09050c 48%,#030205 100%);overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(22px,5vh,48px) 18px max(22px,env(safe-area-inset-bottom))}
+.brand{font:500 10px/1.4 Arial,sans-serif;letter-spacing:.52em;text-transform:uppercase;color:#f8cce4;text-shadow:0 0 16px #ff8acb88}
+.message{text-align:center;margin-top:auto;margin-bottom:clamp(20px,5vh,46px);text-shadow:0 0 18px #ff9bdc66}
+.message h1{font-size:clamp(27px,7vw,48px);font-weight:400;letter-spacing:.22em;margin:0 0 10px;padding-left:.22em}
+.message p{font:10px/1.8 Arial,sans-serif;letter-spacing:.34em;color:#e8bad4;margin:0;text-transform:uppercase}
+.hint{font:9px Arial,sans-serif;letter-spacing:.25em;color:#9e7894;text-transform:uppercase;opacity:.8}
+@media(min-width:700px){.message{margin-bottom:26px}.message h1{font-size:44px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main aria-label="A glowing bouquet of three lilies made from moving words">
+<canvas id="art" aria-hidden="true"></canvas>
+<div class="hud">
+<div class="brand">A little universe for you</div>
+<div class="message"><h1>LILY LOVE</h1><p>Every word is a piece of my heart</p></div>
+<div class="hint">Made with love · Always</div>
+</div>
+</main>
+<script>
+(()=>{
+const canvas=document.getElementById('art'),ctx=canvas.getContext('2d',{alpha:true});
+const mask=document.createElement('canvas'),m=mask.getContext('2d');
+let w=0,h=0,dpr=1,rows=[],stars=[],last=0,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phrase='I LOVE YOU, MY HEART  ✧  ';
+const words=['LOVE','BABY','LOLITA','FOREVER','MY HEART','YOU'];
+function petalPath(c,x,y,angle,length,width){
+ c.save();c.translate(x,y);c.rotate(angle);
+ c.beginPath();c.moveTo(0,0);
+ c.bezierCurveTo(-width*.18,-length*.28,-width*.72,-length*.72,0,-length);
+ c.bezierCurveTo(width*.72,-length*.72,width*.18,-length*.28,0,0);
+ c.closePath();c.fill();c.restore();
+}
+function flower(c,x,y,r,rotation){
+ // Six long, pointed, gently curved petals: three broad outer petals and three inner petals.
+ for(let i=0;i<6;i++){
+  const a=rotation+i*Math.PI/3;
+  c.save();c.globalAlpha=i%2?.76:1;
+  c.fillStyle=i%2?'#fff0f8':'#ffc4e2';
+  petalPath(c,x,y,a,r*(i%2?1.02:1.16),r*(i%2?.39:.47));
+  c.restore();
+ }
+ c.save();c.translate(x,y);
+ c.fillStyle='#ffe5f2';c.shadowColor='#ff9bd5';c.shadowBlur=r*.3;
+ c.beginPath();c.arc(0,0,r*.105,0,Math.PI*2);c.fill();
+ c.restore();
+}
+function leaf(c,x,y,angle,len,width){
+ c.save();c.translate(x,y);c.rotate(angle);c.beginPath();c.moveTo(0,0);
+ c.bezierCurveTo(width*.3,-len*.28,width,-len*.7,0,-len);
+ c.bezierCurveTo(-width*.65,-len*.68,-width*.28,-len*.25,0,0);
+ c.closePath();c.fill();c.restore();
+}
+function buildMask(){
+ mask.width=w;mask.height=h;m.clearRect(0,0,w,h);
+ const s=Math.min(w/390,h/760),cx=w/2,base=h*.78;
+ m.fillStyle='#fff';m.strokeStyle='#fff';m.lineCap='round';m.lineJoin='round';
+ // Stems and leaves are part of the text silhouette too.
+ m.lineWidth=Math.max(3,5*s);
+ const stems=[
+  [cx,base,cx-w*.19,h*.39],[cx,base,cx,h*.31],[cx,base,cx+w*.19,h*.39]
+ ];
+ stems.forEach(([x1,y1,x2,y2])=>{m.beginPath();m.moveTo(x1,y1);m.quadraticCurveTo((x1+x2)/2+ (x2-x1)*.12,h*.58,x2,y2);m.stroke()});
+ leaf(m,cx-w*.025,h*.68,-1.15, h*.13,w*.045);
+ leaf(m,cx+w*.015,h*.62,.98,h*.15,w*.05);
+ leaf(m,cx-w*.075,h*.57,-1.0,h*.12,w*.04);
+ leaf(m,cx+w*.07,h*.54,1.08,h*.12,w*.04);
+ const flowers=[
+  {x:cx-w*.205,y:h*.36,r:Math.min(w*.135,h*.085),rot:-.24},
+  {x:cx,y:h*.245,r:Math.min(w*.17,h*.105),rot:0},
+  {x:cx+w*.205,y:h*.36,r:Math.min(w*.135,h*.085),rot:.24}
+ ];
+ flowers.forEach(f=>flower(m,f.x,f.y,f.r,f.rot));
+ // Softly widen the lower stem bundle without turning it into a vase.
+ m.lineWidth=Math.max(2,3*s);m.beginPath();m.moveTo(cx-w*.19,h*.39);m.quadraticCurveTo(cx-w*.12,h*.65,cx-w*.025,base);m.stroke();
+ m.beginPath();m.moveTo(cx+w*.19,h*.39);m.quadraticCurveTo(cx+w*.12,h*.65,cx+w*.025,base);m.stroke();
+}
+function resize(){
+ dpr=Math.min(devicePixelRatio||1,2);w=Math.floor(innerWidth*dpr);h=Math.floor(innerHeight*dpr);
+ canvas.width=w;canvas.height=h;ctx.setTransform(1,0,0,1,0,0);
+ buildMask();stars=Array.from({length:Math.max(28,Math.floor(w*h/15000))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5*dpr,a:.15+Math.random()*.55,p:Math.random()*6.28}));
+ rows=[];
+ const step=Math.max(5,Math.round(7*dpr));
+ for(let y=0;y<h;y+=step){const row=m.getImageData(0,y,w,1).data;let min=w,max=0;
+  for(let x=0;x<w;x+=3){if(row[x*4+3]>16){min=Math.min(min,x);max=Math.max(max,x)}}
+  if(max>min)rows.push({y,min,max,width:max-min,phase:Math.random()*500});
+ }
+}
+function draw(t){
+ ctx.clearRect(0,0,w,h);
+ const elapsed=reduce?0:t/1000;
+ // ambient glow
+ const glow=ctx.createRadialGradient(w/2,h*.39,0,w/2,h*.39,Math.max(w,h)*.48);
+ glow.addColorStop(0,'#5b174855');glow.addColorStop(1,'#08030b00');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+ stars.forEach(s=>{ctx.globalAlpha=s.a*(.65+.35*Math.sin(elapsed*1.2+s.p));ctx.fillStyle='#ffd9ed';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;
+ ctx.save();ctx.textBaseline='middle';
+ const fontSize=Math.max(7,Math.min(11, w/42))*dpr;
+ ctx.font='600 '+fontSize+'px Georgia,serif';
+ rows.forEach((r,i)=>{
+  const y=r.y, center=Math.abs(y-h*.3)/(h*.52);
+  const alpha=Math.max(.4,Math.min(1,.75+Math.sin(elapsed*1.5+i*.17)*.16));
+  ctx.globalAlpha=alpha;ctx.shadowColor='#ff9bd8';ctx.shadowBlur=5*dpr;
+  const text=(i%5===0?phrase:'LOVE  ·  BABY  ·  LOLITA  ✧  I LOVE YOU  ');
+  const tw=ctx.measureText(text).width;
+  const offset=reduce?0:((elapsed*25*dpr+r.phase)%(tw));
+  let x=r.min-offset-tw;
+  while(x<r.max){ctx.fillStyle=i%3===0?'#fff0f8':(i%3===1?'#ffc5e3':'#f6d5ef');ctx.fillText(text,x,y);x+=tw}
+ });
+ ctx.restore();ctx.globalAlpha=1;
+ // Signature words, softly glowing within the blooms.
+ const labels=[['LOVE',.5,.245,1],['BABY',.295,.36,.78],['LOLITA',.705,.36,.78]];
+ ctx.textAlign='center';ctx.textBaseline='middle';
+ labels.forEach(([word,px,py,size])=>{
+  const pulse=reduce?1:.94+.06*Math.sin(elapsed*2.1+px*4);
+  ctx.font='italic 600 '+(Math.max(12,w*.035)*size*pulse)+'px Georgia,serif';
+  ctx.shadowColor='#fff0fb';ctx.shadowBlur=14*dpr;ctx.fillStyle='#fff7fc';
+  ctx.fillText(word,w*px,h*py);
+ });
+ ctx.shadowBlur=0;
+ // A few drifting luminous motes.
+ if(!reduce){for(let i=0;i<12;i++){const x=(i*97*dpr+elapsed*9*dpr)%(w),y=(i*173*dpr+Math.sin(elapsed+i)*18*dpr)%(h*.83);ctx.globalAlpha=.22+.2*Math.sin(elapsed*2+i);ctx.fillStyle='#ffd5ed';ctx.beginPath();ctx.arc(x,y,1.1*dpr,0,Math.PI*2);ctx.fill()}}
+ ctx.globalAlpha=1;
+}
+function frame(t){if(!last||t-last>28){draw(t);last=t}requestAnimationFrame(frame)}
+addEventListener('resize',resize,{passive:true});resize();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
