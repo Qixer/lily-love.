@@ -3,104 +3,89 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#030207">
+<meta name="theme-color" content="#05030a">
 <title>LILY LOVE</title>
 <style>
+:root{color-scheme:dark}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030207;color:#fff}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05030a}
 body{font-family:Georgia,'Times New Roman',serif}
-.scene{position:relative;width:100%;height:100dvh;min-height:100%;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 43%,#210d20 0%,#0b0610 48%,#030207 82%)}
-.title{position:absolute;z-index:2;top:5.2%;width:100%;text-align:center;font-size:clamp(13px,3vw,19px);letter-spacing:.48em;color:#ffe8f3;text-shadow:0 0 12px #ff8fc5,0 0 30px #ff63b1}
-.art{position:absolute;width:min(100vw,790px);height:min(78vh,790px);left:50%;top:47%;transform:translate(-50%,-50%);overflow:visible;animation:appear 3.2s ease both}
-.petals{fill:none;stroke:#ffb7d8;stroke-width:1.2;opacity:.34;filter:url(#glow)}
-.flow{font-family:Georgia,serif;font-weight:600;letter-spacing:1.5px;fill:#ffe4f1;font-size:13px}
-.flow.alt{fill:#ffabd1;font-size:11px;letter-spacing:1px}
-.flow.large{fill:#fff4f9;font-size:23px;letter-spacing:2px}
-.line{animation:travel 22s linear infinite}
-.line.reverse{animation:travelBack 26s linear infinite}
-.line.slow{animation-duration:32s}
-.stemtext{fill:#ffc0dc;font:600 10px Georgia,serif;letter-spacing:1px;filter:url(#glow)}
-.words{position:absolute;bottom:10%;width:100%;overflow:hidden;white-space:nowrap;color:#ffe4f1;font-size:clamp(12px,3vw,18px);letter-spacing:.22em;text-shadow:0 0 10px #ff83bd;opacity:.9}
-.words span{display:inline-block;padding-left:100%;animation:bottomflow 24s linear infinite}
-.names{position:absolute;bottom:4%;width:100%;text-align:center;color:#ffc6df;font-size:clamp(10px,2.4vw,14px);letter-spacing:.34em;text-shadow:0 0 12px #ff8fc5}
-.sparkles{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,221,238,.8) 0 1px,transparent 1.8px),radial-gradient(circle,rgba(255,165,208,.65) 0 1px,transparent 2px);background-size:113px 127px,173px 191px;background-position:12px 19px,71px 83px;opacity:.25;animation:twinkle 5s ease-in-out infinite alternate}
-@keyframes travel{from{transform:translateX(-22%)}to{transform:translateX(22%)}}
-@keyframes travelBack{from{transform:translateX(22%)}to{transform:translateX(-22%)}}
-@keyframes bottomflow{to{transform:translateX(-100%)}}
-@keyframes twinkle{from{opacity:.12}to{opacity:.42}}
-@keyframes appear{from{opacity:0;filter:brightness(.2);transform:translate(-50%,-47%) scale(.94)}to{opacity:1;filter:brightness(1);transform:translate(-50%,-50%) scale(1)}}
-@media(max-height:600px){.art{height:72vh;width:min(95vw,700px)}.words{bottom:7%}.names{bottom:2%}}
+.scene{position:relative;width:100%;height:100svh;min-height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#210d20 0%,#100817 42%,#05030a 78%);isolation:isolate}
+.heading{position:absolute;top:max(22px,env(safe-area-inset-top));left:0;right:0;text-align:center;letter-spacing:.48em;padding-left:.48em;font-size:clamp(13px,3vw,18px);color:#ffe8f4;text-shadow:0 0 12px #ff8fc5,0 0 28px #ff4d9d;z-index:2}
+.art{position:absolute;width:min(100vw,790px);height:min(78svh,790px);left:50%;top:48%;transform:translate(-50%,-50%);overflow:visible;animation:reveal 3s ease both}
+.words{font-family:Georgia,serif;font-weight:600;letter-spacing:1.15px;fill:#ffe8f3;font-size:12px;filter:url(#glow)}
+.words.pink{fill:#ffabd1;font-size:10px;letter-spacing:.9px}
+.words.big{fill:#fff7fb;font-size:23px;letter-spacing:2px}
+.flow{animation:drift 23s linear infinite}
+.flow.back{animation:driftBack 28s linear infinite}
+.flow.slow{animation-duration:34s}
+.stemwords{font:600 10px Georgia,serif;letter-spacing:.9px;fill:#ffd9eb;filter:url(#glow)}
+.footer{position:absolute;bottom:max(28px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#ffc6df;font-size:clamp(10px,2.4vw,14px);letter-spacing:.34em;text-shadow:0 0 12px #ff8fc5}
+.ribbon{position:absolute;bottom:9%;left:0;right:0;white-space:nowrap;overflow:hidden;color:#ffe4f1;font-size:clamp(11px,2.8vw,16px);letter-spacing:.16em;text-shadow:0 0 10px #ff83bd}
+.ribbon span{display:inline-block;padding-left:100%;animation:ribbon 26s linear infinite}
+.sparkles{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,221,238,.8) 0 1px,transparent 1.8px),radial-gradient(circle,rgba(255,165,208,.65) 0 1px,transparent 2px);background-size:113px 127px,173px 191px;background-position:12px 19px,71px 83px;opacity:.22;animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-20%)}to{transform:translateX(20%)}}
+@keyframes driftBack{from{transform:translateX(20%)}to{transform:translateX(-20%)}}
+@keyframes ribbon{to{transform:translateX(-100%)}}
+@keyframes twinkle{from{opacity:.12}to{opacity:.38}}
+@keyframes reveal{from{opacity:0;filter:brightness(.2);transform:translate(-50%,-47%) scale(.94)}to{opacity:1;filter:brightness(1);transform:translate(-50%,-50%) scale(1)}}
+@media(max-height:650px){.art{height:74svh;width:min(96vw,700px)}.ribbon{bottom:7%}.footer{bottom:12px}}
+@media(prefers-reduced-motion:reduce){.flow,.ribbon,.sparkles,.art{animation:none}}
 </style>
 </head>
 <body>
 <main class="scene">
-<div class="title">LILY LOVE</div>
-<svg class="art" viewBox="0 0 760 760" role="img" aria-label="Three lilies formed entirely from flowing love messages">
+<div class="heading">LILY LOVE</div>
+<svg class="art" viewBox="0 0 760 780" role="img" aria-label="Three lilies made entirely from flowing lines of love messages">
 <defs>
-<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<linearGradient id="stem" x1="0" x2="1"><stop stop-color="#ff9bc9"/><stop offset=".5" stop-color="#fff0f7"/><stop offset="1" stop-color="#ff8fc5"/></linearGradient>
-<!-- Each clipping shape is an individual long, pointed lily petal. The text is the visible flower. -->
-<clipPath id="p1"><path d="M380 300 C320 245 274 154 333 73 C379 116 400 213 380 300Z"/></clipPath>
-<clipPath id="p2"><path d="M380 300 C407 205 464 120 514 101 C533 194 453 270 380 300Z"/></clipPath>
-<clipPath id="p3"><path d="M380 300 C470 265 566 245 610 285 C557 354 452 341 380 300Z"/></clipPath>
-<clipPath id="p4"><path d="M380 300 C450 360 505 435 472 504 C391 463 365 372 380 300Z"/></clipPath>
-<clipPath id="p5"><path d="M380 300 C350 395 294 478 240 474 C236 383 307 321 380 300Z"/></clipPath>
-<clipPath id="p6"><path d="M380 300 C291 332 196 344 151 296 C208 232 309 258 380 300Z"/></clipPath>
-<clipPath id="p7"><path d="M205 345 C148 290 113 211 151 143 C207 184 231 272 205 345Z"/></clipPath>
-<clipPath id="p8"><path d="M205 345 C238 267 292 211 339 213 C344 296 267 337 205 345Z"/></clipPath>
-<clipPath id="p9"><path d="M205 345 C281 350 355 381 371 430 C302 471 237 411 205 345Z"/></clipPath>
-<clipPath id="p10"><path d="M205 345 C194 429 155 500 105 506 C82 427 143 363 205 345Z"/></clipPath>
-<clipPath id="p11"><path d="M205 345 C140 377 67 386 29 346 C73 289 151 310 205 345Z"/></clipPath>
-<clipPath id="p12"><path d="M205 345 C184 255 191 170 235 123 C284 190 247 289 205 345Z"/></clipPath>
-<clipPath id="p13"><path d="M555 345 C502 281 475 204 519 145 C570 193 581 279 555 345Z"/></clipPath>
-<clipPath id="p14"><path d="M555 345 C589 267 649 215 695 225 C695 304 623 342 555 345Z"/></clipPath>
-<clipPath id="p15"><path d="M555 345 C630 349 704 382 727 431 C655 469 588 410 555 345Z"/></clipPath>
-<clipPath id="p16"><path d="M555 345 C544 431 507 503 456 510 C432 431 492 365 555 345Z"/></clipPath>
-<clipPath id="p17"><path d="M555 345 C486 376 412 379 379 338 C426 282 505 309 555 345Z"/></clipPath>
-<clipPath id="p18"><path d="M555 345 C535 257 545 174 591 129 C637 198 599 291 555 345Z"/></clipPath>
+<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<!-- Invisible petal boundaries only clip the typography. No flower image, fill or outline is used. -->
+<clipPath id="petalTop"><path d="M0 0 C-46 -55 -78 -157 -18 -238 C25 -191 47 -88 0 0Z"/></clipPath>
+<clipPath id="petalUR"><path d="M0 0 C17 -74 83 -170 166 -168 C173 -78 77 -13 0 0Z"/></clipPath>
+<clipPath id="petalR"><path d="M0 0 C75 -18 181 -8 222 61 C151 119 56 65 0 0Z"/></clipPath>
+<clipPath id="petalLR"><path d="M0 0 C69 49 128 139 87 221 C7 175 -25 75 0 0Z"/></clipPath>
+<clipPath id="petalLL"><path d="M0 0 C-19 78 -83 173 -166 168 C-172 78 -77 14 0 0Z"/></clipPath>
+<clipPath id="petalL"><path d="M0 0 C-76 18 -181 8 -222 -61 C-151 -119 -56 -65 0 0Z"/></clipPath>
+<clipPath id="stem"><path d="M-7 0 L7 0 L15 390 L-15 390Z"/></clipPath>
+<clipPath id="leafL"><path d="M0 0 C-76 -67 -167 -65 -207 4 C-140 70 -53 52 0 0Z"/></clipPath>
+<clipPath id="leafR"><path d="M0 0 C76 -67 167 -65 207 4 C140 70 53 52 0 0Z"/></clipPath>
 </defs>
-<!-- Rear and side flowers: every petal is a field of moving text, not an image or illustration. -->
-<g class="line" clip-path="url(#p7)"><text class="flow" x="-500" y="185">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="flow alt" x="-500" y="207">MY HEART IS YOURS ✦ FOREVER LOVE ✦ MY HEART IS YOURS ✦</text><text class="flow" x="-500" y="229">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-500" y="251">LOVE YOU MORE ✦ ALWAYS ✦ LOVE YOU MORE ✦ ALWAYS ✦</text><text class="flow" x="-500" y="273">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text></g>
-<g class="line reverse" clip-path="url(#p8)"><text class="flow" x="-450" y="250">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-450" y="272">MY HEART IS YOURS ✦ BABY ✦ MY HEART IS YOURS ✦</text><text class="flow" x="-450" y="294">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-450" y="316">FOREVER AND ALWAYS ✦ LOVE ✦ FOREVER AND ALWAYS ✦</text></g>
-<g class="line slow" clip-path="url(#p9)"><text class="flow" x="-400" y="360">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-400" y="382">LOLITA ✦ MY LOVE ✦ LOLITA ✦ MY LOVE ✦</text><text class="flow" x="-400" y="404">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text></g>
-<g class="line reverse" clip-path="url(#p10)"><text class="flow" x="-450" y="385">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-450" y="407">YOU ARE MY LIGHT ✦ YOU ARE MY LIGHT ✦</text><text class="flow" x="-450" y="429">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text></g>
-<g class="line" clip-path="url(#p11)"><text class="flow" x="-500" y="310">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-500" y="332">LOVE ✦ BABY ✦ LOLITA ✦ LOVE ✦ BABY ✦</text><text class="flow" x="-500" y="354">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text></g>
-<g class="line reverse" clip-path="url(#p12)"><text class="flow" x="-500" y="175">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-500" y="197">MY HEART IS YOURS ✦ FOREVER ✦ MY HEART IS YOURS ✦</text><text class="flow" x="-500" y="219">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text></g>
-<g class="line reverse" clip-path="url(#p13)"><text class="flow" x="-450" y="185">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-450" y="207">MY HEART IS YOURS ✦ FOREVER LOVE ✦ MY HEART IS YOURS ✦</text><text class="flow" x="-450" y="229">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-450" y="251">LOVE YOU MORE ✦ ALWAYS ✦ LOVE YOU MORE ✦ ALWAYS ✦</text></g>
-<g class="line" clip-path="url(#p14)"><text class="flow" x="-400" y="250">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-400" y="272">MY HEART IS YOURS ✦ BABY ✦ MY HEART IS YOURS ✦</text><text class="flow" x="-400" y="294">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text></g>
-<g class="line slow" clip-path="url(#p15)"><text class="flow" x="-400" y="360">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-400" y="382">LOLITA ✦ MY LOVE ✦ LOLITA ✦ MY LOVE ✦</text><text class="flow" x="-400" y="404">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text></g>
-<g class="line reverse" clip-path="url(#p16)"><text class="flow" x="-450" y="385">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-450" y="407">YOU ARE MY LIGHT ✦ YOU ARE MY LIGHT ✦</text><text class="flow" x="-450" y="429">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text></g>
-<g class="line" clip-path="url(#p17)"><text class="flow" x="-450" y="310">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-450" y="332">LOVE ✦ BABY ✦ LOLITA ✦ LOVE ✦ BABY ✦</text><text class="flow" x="-450" y="354">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text></g>
-<g class="line reverse" clip-path="url(#p18)"><text class="flow" x="-450" y="175">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-450" y="197">MY HEART IS YOURS ✦ FOREVER ✦ MY HEART IS YOURS ✦</text><text class="flow" x="-450" y="219">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text></g>
-<!-- Central lily, largest and highest -->
-<g class="line" clip-path="url(#p1)"><text class="flow" x="-500" y="105">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-500" y="127">MY HEART IS YOURS ✦ FOREVER LOVE ✦ MY HEART IS YOURS ✦</text><text class="flow" x="-500" y="149">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-500" y="171">LOVE YOU MORE ✦ ALWAYS ✦ LOVE YOU MORE ✦ ALWAYS ✦</text><text class="flow" x="-500" y="193">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-500" y="215">BABY ✦ YOU ARE MY LIGHT ✦ BABY ✦ YOU ARE MY LIGHT ✦</text><text class="flow" x="-500" y="237">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text></g>
-<g class="line reverse" clip-path="url(#p2)"><text class="flow" x="-500" y="135">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-500" y="157">MY HEART IS YOURS ✦ FOREVER LOVE ✦ MY HEART IS YOURS ✦</text><text class="flow" x="-500" y="179">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-500" y="201">LOVE YOU MORE ✦ ALWAYS ✦ LOVE YOU MORE ✦ ALWAYS ✦</text><text class="flow" x="-500" y="223">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text></g>
-<g class="line slow" clip-path="url(#p3)"><text class="flow" x="-500" y="260">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-500" y="282">LOLITA ✦ MY LOVE ✦ LOLITA ✦ MY LOVE ✦</text><text class="flow" x="-500" y="304">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-500" y="326">BABY ✦ FOREVER YOURS ✦ BABY ✦ FOREVER YOURS ✦</text></g>
-<g class="line reverse" clip-path="url(#p4)"><text class="flow" x="-500" y="350">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-500" y="372">MY HEART IS YOURS ✦ LOVE ✦ MY HEART IS YOURS ✦</text><text class="flow" x="-500" y="394">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-500" y="416">LOLITA ✦ MY LOVE ✦ LOLITA ✦ MY LOVE ✦</text><text class="flow" x="-500" y="438">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text></g>
-<g class="line" clip-path="url(#p5)"><text class="flow" x="-500" y="350">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-500" y="372">BABY ✦ YOU ARE MY LIGHT ✦ BABY ✦ YOU ARE MY LIGHT ✦</text><text class="flow" x="-500" y="394">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-500" y="416">LOVE ✦ FOREVER ✦ LOVE ✦ FOREVER ✦ LOVE ✦</text><text class="flow" x="-500" y="438">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text></g>
-<g class="line reverse" clip-path="url(#p6)"><text class="flow" x="-500" y="260">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-500" y="282">MY HEART IS YOURS ✦ FOREVER LOVE ✦ MY HEART IS YOURS ✦</text><text class="flow" x="-500" y="304">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text><text class="flow alt" x="-500" y="326">LOLITA ✦ MY LOVE ✦ LOLITA ✦ MY LOVE ✦</text></g>
-<!-- Bright handwritten-feeling words sit inside the typography blooms. -->
-<g filter="url(#glow)" text-anchor="middle" class="flow large"><text x="380" y="287">LOVE</text><text x="380" y="325">BABY</text><text x="380" y="363">LOLITA</text></g>
-<!-- Text-only stems and leaves -->
-<g fill="none" stroke="url(#stem)" stroke-width="1.5" opacity=".8" filter="url(#glow)">
-<path d="M380 300 C378 420 385 535 380 700"/><path d="M205 345 C245 465 310 555 380 700"/><path d="M555 345 C520 465 445 560 380 700"/>
+<!-- A single flower is built only from clipped text rows; repeated at three sizes/positions. -->
+<g transform="translate(380 275) scale(1.05)">
+  <g class="flow" clip-path="url(#petalTop)"><text class="words" x="-720" y="-215">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text><text class="words pink" x="-720" y="-193">MY HEART IS YOURS ✦ FOREVER LOVE ✦ MY HEART IS YOURS ✦ FOREVER LOVE ✦</text><text class="words" x="-720" y="-171">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="words pink" x="-720" y="-149">LOVE YOU MORE ✦ ALWAYS ✦ LOVE YOU MORE ✦ ALWAYS ✦</text><text class="words" x="-720" y="-127">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text><text class="words pink" x="-720" y="-105">BABY ✦ MY HEART IS YOURS ✦ BABY ✦ MY HEART IS YOURS ✦</text><text class="words" x="-720" y="-83">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text></g>
+  <g class="flow back" clip-path="url(#petalUR)"><text class="words" x="-720" y="-170">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="words pink" x="-720" y="-148">MY HEART IS YOURS ✦ FOREVER ✦ MY HEART IS YOURS ✦</text><text class="words" x="-720" y="-126">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text><text class="words pink" x="-720" y="-104">LOLITA ✦ MY LOVE ✦ LOLITA ✦ MY LOVE ✦</text><text class="words" x="-720" y="-82">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="words pink" x="-720" y="-60">BABY ✦ FOREVER YOURS ✦ BABY ✦ FOREVER YOURS ✦</text><text class="words" x="-720" y="-38">I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text></g>
+  <g class="flow slow" clip-path="url(#petalR)"><text class="words" x="-720" y="-40">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="words pink" x="-720" y="-18">LOVE YOU MORE ✦ ALWAYS ✦ LOVE YOU MORE ✦</text><text class="words" x="-720" y="4">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="words pink" x="-720" y="26">LOLITA ✦ BABY ✦ LOVE ✦ LOLITA ✦ BABY ✦</text><text class="words" x="-720" y="48">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="words pink" x="-720" y="70">MY HEART IS YOURS ✦ FOREVER YOURS ✦</text><text class="words" x="-720" y="92">I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text></g>
+  <g class="flow back" clip-path="url(#petalLR)"><text class="words" x="-720" y="65">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text><text class="words pink" x="-720" y="87">MY HEART IS YOURS ✦ FOREVER LOVE ✦</text><text class="words" x="-720" y="109">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="words pink" x="-720" y="131">BABY ✦ LOLITA ✦ LOVE ✦ BABY ✦ LOLITA ✦</text><text class="words" x="-720" y="153">I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text></g>
+  <g class="flow" clip-path="url(#petalLL)"><text class="words" x="-720" y="-40">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="words pink" x="-720" y="-18">LOVE YOU MORE ✦ ALWAYS ✦ LOVE YOU MORE ✦</text><text class="words" x="-720" y="4">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="words pink" x="-720" y="26">LOLITA ✦ BABY ✦ LOVE ✦ LOLITA ✦ BABY ✦</text><text class="words" x="-720" y="48">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="words pink" x="-720" y="70">MY HEART IS YOURS ✦ FOREVER YOURS ✦</text></g>
+  <g class="flow back" clip-path="url(#petalL)"><text class="words" x="-720" y="-90">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text><text class="words pink" x="-720" y="-68">MY HEART IS YOURS ✦ FOREVER ✦ MY HEART IS YOURS ✦</text><text class="words" x="-720" y="-46">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="words pink" x="-720" y="-24">LOVE ✦ BABY ✦ LOLITA ✦ LOVE ✦ BABY ✦</text><text class="words" x="-720" y="-2">I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text></g>
+  <g text-anchor="middle" filter="url(#glow)"><text class="words big" x="0" y="-4">LOVE</text><text class="words big" x="0" y="25">BABY</text><text class="words pink" x="0" y="48">LOLITA</text></g>
 </g>
-<g class="line"><text class="stemtext" x="170" y="460">I LOVE YOU ✦ MY HEART ✦ I LOVE YOU ✦ MY HEART ✦ I LOVE YOU ✦</text><text class="stemtext" x="170" y="476">FOREVER YOURS ✦ BABY ✦ FOREVER YOURS ✦ BABY ✦</text><text class="stemtext" x="170" y="492">I LOVE YOU ✦ MY HEART ✦ I LOVE YOU ✦ MY HEART ✦ I LOVE YOU ✦</text></g>
-<g class="line reverse"><text class="stemtext" x="180" y="530">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text><text class="stemtext" x="180" y="546">LOLITA ✦ LOVE ✦ BABY ✦ LOLITA ✦ LOVE ✦ BABY ✦</text></g>
-<g class="line slow"><text class="stemtext" x="200" y="590">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text><text class="stemtext" x="200" y="606">MY HEART IS YOURS ✦ FOREVER ✦ MY HEART IS YOURS ✦</text></g>
-<g class="line reverse"><text class="stemtext" x="190" y="645">I LOVE YOU ✦ MY HEART ✦ I LOVE YOU ✦ MY HEART ✦ I LOVE YOU ✦</text></g>
-<g class="line">
-<text class="stemtext" x="370" y="485">I LOVE YOU ✦ MY HEART ✦ I LOVE YOU ✦ MY HEART ✦</text>
-<text class="stemtext" x="370" y="501">BABY ✦ LOLITA ✦ LOVE ✦ BABY ✦ LOLITA ✦</text>
+<g transform="translate(178 365) scale(.66) rotate(-13)">
+  <g class="flow back" clip-path="url(#petalTop)"><text class="words" x="-720" y="-215">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text><text class="words pink" x="-720" y="-193">MY HEART IS YOURS ✦ FOREVER LOVE ✦ MY HEART IS YOURS ✦</text><text class="words" x="-720" y="-171">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="words pink" x="-720" y="-149">LOVE YOU MORE ✦ ALWAYS ✦ LOVE YOU MORE ✦</text><text class="words" x="-720" y="-127">I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text></g>
+  <g class="flow" clip-path="url(#petalUR)"><text class="words" x="-720" y="-170">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="words pink" x="-720" y="-148">LOLITA ✦ MY LOVE ✦ LOLITA ✦ MY LOVE ✦</text><text class="words" x="-720" y="-126">I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text><text class="words pink" x="-720" y="-104">BABY ✦ FOREVER YOURS ✦ BABY ✦</text><text class="words" x="-720" y="-82">I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text></g>
+  <g class="flow slow" clip-path="url(#petalR)"><text class="words" x="-720" y="-40">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="words pink" x="-720" y="-18">LOVE ✦ BABY ✦ LOLITA ✦ LOVE ✦</text><text class="words" x="-720" y="4">I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text><text class="words pink" x="-720" y="26">MY HEART IS YOURS ✦ FOREVER ✦</text><text class="words" x="-720" y="48">I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text></g>
+  <g class="flow back" clip-path="url(#petalLR)"><text class="words" x="-720" y="65">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="words pink" x="-720" y="87">MY HEART IS YOURS ✦ ALWAYS YOURS ✦</text><text class="words" x="-720" y="109">I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text></g>
+  <g class="flow" clip-path="url(#petalLL)"><text class="words" x="-720" y="-40">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="words pink" x="-720" y="-18">LOVE ✦ BABY ✦ LOLITA ✦ LOVE ✦</text><text class="words" x="-720" y="4">I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text><text class="words pink" x="-720" y="26">MY HEART IS YOURS ✦ FOREVER ✦</text></g>
+  <g class="flow back" clip-path="url(#petalL)"><text class="words" x="-720" y="-90">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="words pink" x="-720" y="-68">FOREVER YOURS ✦ FOREVER YOURS ✦</text><text class="words" x="-720" y="-46">I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text></g>
 </g>
-<g fill="none" stroke="#ff9ecb" stroke-width="1.1" opacity=".65" filter="url(#glow)">
-<path d="M374 520 C300 470 246 485 226 544 C290 553 342 541 374 520Z"/><path d="M386 560 C455 505 514 516 536 573 C474 586 421 577 386 560Z"/><path d="M377 610 C315 570 274 585 259 632 C313 644 350 630 377 610Z"/>
+<g transform="translate(582 365) scale(.66) rotate(13)">
+  <g class="flow" clip-path="url(#petalTop)"><text class="words" x="-720" y="-215">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text><text class="words pink" x="-720" y="-193">MY HEART IS YOURS ✦ FOREVER LOVE ✦ MY HEART IS YOURS ✦</text><text class="words" x="-720" y="-171">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="words pink" x="-720" y="-149">LOVE YOU MORE ✦ ALWAYS ✦ LOVE YOU MORE ✦</text><text class="words" x="-720" y="-127">I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text></g>
+  <g class="flow back" clip-path="url(#petalUR)"><text class="words" x="-720" y="-170">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="words pink" x="-720" y="-148">LOLITA ✦ MY LOVE ✦ LOLITA ✦ MY LOVE ✦</text><text class="words" x="-720" y="-126">I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text><text class="words pink" x="-720" y="-104">BABY ✦ FOREVER YOURS ✦ BABY ✦</text><text class="words" x="-720" y="-82">I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text></g>
+  <g class="flow slow" clip-path="url(#petalR)"><text class="words" x="-720" y="-40">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="words pink" x="-720" y="-18">LOVE ✦ BABY ✦ LOLITA ✦ LOVE ✦</text><text class="words" x="-720" y="4">I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text><text class="words pink" x="-720" y="26">MY HEART IS YOURS ✦ FOREVER ✦</text><text class="words" x="-720" y="48">I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text></g>
+  <g class="flow back" clip-path="url(#petalLR)"><text class="words" x="-720" y="65">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="words pink" x="-720" y="87">MY HEART IS YOURS ✦ ALWAYS YOURS ✦</text><text class="words" x="-720" y="109">I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text></g>
+  <g class="flow" clip-path="url(#petalLL)"><text class="words" x="-720" y="-40">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="words pink" x="-720" y="-18">LOVE ✦ BABY ✦ LOLITA ✦ LOVE ✦</text><text class="words" x="-720" y="4">I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text><text class="words pink" x="-720" y="26">MY HEART IS YOURS ✦ FOREVER ✦</text></g>
+  <g class="flow back" clip-path="url(#petalL)"><text class="words" x="-720" y="-90">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="words pink" x="-720" y="-68">FOREVER YOURS ✦ FOREVER YOURS ✦</text><text class="words" x="-720" y="-46">I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text></g>
 </g>
-<g class="line"><text class="stemtext" x="215" y="535">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="stemtext" x="395" y="565">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="stemtext" x="250" y="622">FOREVER YOURS ✦ FOREVER YOURS ✦ FOREVER YOURS ✦</text></g>
+<!-- Stems and leaves are also text silhouettes: there are no drawn stem or leaf strokes. -->
+<g transform="translate(380 280)">
+ <g clip-path="url(#stem)" class="flow"><text class="stemwords" x="-720" y="50">I LOVE YOU ✦ MY HEART ✦ I LOVE YOU ✦ MY HEART ✦ I LOVE YOU ✦ MY HEART ✦</text><text class="stemwords" x="-720" y="72">FOREVER YOURS ✦ BABY ✦ FOREVER YOURS ✦ BABY ✦ FOREVER YOURS ✦</text><text class="stemwords" x="-720" y="94">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text><text class="stemwords" x="-720" y="116">LOVE ✦ LOLITA ✦ LOVE ✦ LOLITA ✦ LOVE ✦ LOLITA ✦</text><text class="stemwords" x="-720" y="138">I LOVE YOU ✦ MY HEART ✦ I LOVE YOU ✦ MY HEART ✦ I LOVE YOU ✦</text><text class="stemwords" x="-720" y="160">FOREVER YOURS ✦ FOREVER YOURS ✦ FOREVER YOURS ✦</text><text class="stemwords" x="-720" y="182">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text><text class="stemwords" x="-720" y="204">BABY ✦ LOLITA ✦ LOVE ✦ BABY ✦ LOLITA ✦ LOVE ✦</text><text class="stemwords" x="-720" y="226">I LOVE YOU ✦ MY HEART ✦ I LOVE YOU ✦ MY HEART ✦</text><text class="stemwords" x="-720" y="248">FOREVER YOURS ✦ FOREVER YOURS ✦ FOREVER YOURS ✦</text><text class="stemwords" x="-720" y="270">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text><text class="stemwords" x="-720" y="292">MY HEART IS YOURS ✦ MY HEART IS YOURS ✦ MY HEART IS YOURS ✦</text><text class="stemwords" x="-720" y="314">I LOVE YOU ✦ MY HEART ✦ I LOVE YOU ✦ MY HEART ✦</text><text class="stemwords" x="-720" y="336">FOREVER YOURS ✦ BABY ✦ FOREVER YOURS ✦ BABY ✦</text></g>
+ <g clip-path="url(#leafL)" class="flow back"><text class="stemwords" x="-720" y="-50">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text><text class="stemwords" x="-720" y="-28">FOREVER YOURS ✦ BABY ✦ FOREVER YOURS ✦ BABY ✦</text><text class="stemwords" x="-720" y="-6">I LOVE YOU ✦ MY HEART ✦ I LOVE YOU ✦ MY HEART ✦</text><text class="stemwords" x="-720" y="16">LOLITA ✦ LOVE ✦ BABY ✦ LOLITA ✦ LOVE ✦ BABY ✦</text><text class="stemwords" x="-720" y="38">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text></g>
+ <g clip-path="url(#leafR)" class="flow"><text class="stemwords" x="-720" y="-50">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU ✦</text><text class="stemwords" x="-720" y="-28">FOREVER YOURS ✦ BABY ✦ FOREVER YOURS ✦ BABY ✦</text><text class="stemwords" x="-720" y="-6">I LOVE YOU ✦ MY HEART ✦ I LOVE YOU ✦ MY HEART ✦</text><text class="stemwords" x="-720" y="16">LOLITA ✦ LOVE ✦ BABY ✦ LOLITA ✦ LOVE ✦ BABY ✦</text><text class="stemwords" x="-720" y="38">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text></g>
+</g>
 </svg>
 <div class="sparkles" aria-hidden="true"></div>
-<div class="words"><span>I LOVE YOU, MY HEART&nbsp;&nbsp; ✦ &nbsp;&nbsp;I LOVE YOU, MY HEART&nbsp;&nbsp; ✦ &nbsp;&nbsp;</span></div>
-<div class="names">LOVE&nbsp;&nbsp; · &nbsp;&nbsp;BABY&nbsp;&nbsp; · &nbsp;&nbsp;LOLITA</div>
+<div class="ribbon"><span>I LOVE YOU, MY HEART&nbsp;&nbsp; ✦ &nbsp;&nbsp;I LOVE YOU, MY HEART&nbsp;&nbsp; ✦ &nbsp;&nbsp;</span></div>
+<div class="footer">LOVE&nbsp;&nbsp; · &nbsp;&nbsp;BABY&nbsp;&nbsp; · &nbsp;&nbsp;LOLITA</div>
 </main>
 </body>
 </html>
