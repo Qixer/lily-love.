@@ -9,29 +9,71 @@
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030207;color:#fff}
 body{min-height:100dvh;font-family:Georgia,'Times New Roman',serif}
-.scene{position:relative;width:100%;height:100dvh;min-height:100%;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#25101f 0%,#0b0610 42%,#030207 78%)}
-.art{position:absolute;inset:8% 4% 12%;display:grid;place-items:center;z-index:-1}
-.art img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 0 18px rgba(255,154,207,.34)) drop-shadow(0 0 42px rgba(255,118,184,.18));animation:appear 2s ease both,glow 5s ease-in-out 2s infinite}
+.scene{position:relative;width:100%;height:100dvh;min-height:100%;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#1b0b18 0%,#09060d 48%,#030207 82%)}
 .title{position:absolute;top:5.5%;left:0;width:100%;text-align:center;font-size:clamp(12px,3vw,18px);letter-spacing:.42em;color:#ffe4f1;text-shadow:0 0 12px #ff8fc5,0 0 28px #ff8fc5;opacity:.92}
+.lily-art{position:absolute;width:min(94vw,760px);height:min(76vh,760px);inset:50% auto auto 50%;transform:translate(-50%,-50%);overflow:visible}
+.lily-base{filter:grayscale(1) brightness(.27) sepia(.35) hue-rotate(275deg) saturate(1.7);opacity:.88}
+.lily-words{font-family:Georgia,serif;font-weight:600;letter-spacing:2px;fill:#ffd9ec;font-size:17px}
+.lily-words.small{font-size:13px;letter-spacing:1.6px;fill:#ffb8d8}
+.lily-words.big{font-size:30px;letter-spacing:3px;fill:#fff0f7}
+.flowline{animation:drift 18s linear infinite}
+.flowline.delay{animation-delay:-9s}
+.under-glow{filter:drop-shadow(0 0 12px rgba(255,123,185,.65)) drop-shadow(0 0 30px rgba(255,123,185,.25))}
 .words{position:absolute;left:0;right:0;bottom:9%;overflow:hidden;white-space:nowrap;color:rgba(255,226,240,.9);font-size:clamp(12px,3.2vw,19px);letter-spacing:.23em;text-shadow:0 0 9px #ff91c4,0 0 22px #ff65ae;animation:softPulse 4s ease-in-out infinite}
 .words span{display:inline-block;padding-left:100%;animation:flow 22s linear infinite}
 .names{position:absolute;bottom:4%;left:0;right:0;text-align:center;color:rgba(255,204,226,.82);font-size:clamp(10px,2.4vw,14px);letter-spacing:.3em;text-shadow:0 0 12px #ff8fc5}
 .sparkles{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,221,238,.8) 0 1px,transparent 1.8px),radial-gradient(circle,rgba(255,165,208,.65) 0 1px,transparent 2px);background-size:113px 127px,173px 191px;background-position:12px 19px,71px 83px;opacity:.28;animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-22%)}to{transform:translateX(22%)}}
 @keyframes flow{to{transform:translateX(-100%)}}
-@keyframes appear{from{opacity:0;transform:scale(.94);filter:blur(8px)}to{opacity:1;transform:scale(1);filter:drop-shadow(0 0 18px rgba(255,154,207,.34)) drop-shadow(0 0 42px rgba(255,118,184,.18))}}
-@keyframes glow{0%,100%{filter:drop-shadow(0 0 16px rgba(255,154,207,.28)) drop-shadow(0 0 38px rgba(255,118,184,.14))}50%{filter:drop-shadow(0 0 25px rgba(255,154,207,.5)) drop-shadow(0 0 58px rgba(255,118,184,.25))}}
 @keyframes softPulse{0%,100%{opacity:.68}50%{opacity:1}}
 @keyframes twinkle{from{opacity:.12}to{opacity:.42}}
-@media(max-height:560px){.art{inset:8% 18% 13%}.words{bottom:7%}.names{bottom:2%}}
+@media(max-height:560px){.lily-art{height:68vh;width:min(76vw,700px)}.words{bottom:7%}.names{bottom:2%}}
+@media(max-width:420px){.lily-art{width:100vw;height:70vh}}
 </style>
 </head>
 <body>
 <main class="scene">
-  <div class="art">
-    <img src="https://i.pinimg.com/736x/4c/fe/50/4cfe5070a92e72b0f36347f659e4ef1f.jpg" alt="Lily bouquet illustration" fetchpriority="high">
-  </div>
-  <div class="sparkles" aria-hidden="true"></div>
   <div class="title">LILY LOVE</div>
+  <svg class="lily-art under-glow" viewBox="0 0 736 736" role="img" aria-label="A dark lily silhouette formed from flowing love messages">
+    <defs>
+      <mask id="flower-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="736" height="736">
+        <image href="https://i.pinimg.com/736x/4c/fe/50/4cfe5070a92e72b0f36347f659e4ef1f.jpg" x="0" y="0" width="736" height="736" preserveAspectRatio="xMidYMid meet"/>
+      </mask>
+      <filter id="dark-lily">
+        <feColorMatrix type="saturate" values="0"/>
+        <feComponentTransfer><feFuncR type="linear" slope=".28"/><feFuncG type="linear" slope=".18"/><feFuncB type="linear" slope=".28"/></feComponentTransfer>
+      </filter>
+      <clipPath id="flower-clip"><rect x="0" y="0" width="736" height="736"/></clipPath>
+    </defs>
+    <image class="lily-base" href="https://i.pinimg.com/736x/4c/fe/50/4cfe5070a92e72b0f36347f659e4ef1f.jpg" x="0" y="0" width="736" height="736" preserveAspectRatio="xMidYMid meet" filter="url(#dark-lily)" mask="url(#flower-mask)"/>
+    <g mask="url(#flower-mask)" clip-path="url(#flower-clip)">
+      <g class="flowline">
+        <text class="lily-words" x="-360" y="95">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART</text>
+        <text class="lily-words small" x="-300" y="125">MY HEART IS YOURS ✦ FOREVER LOVE ✦ MY HEART IS YOURS ✦</text>
+        <text class="lily-words" x="-420" y="155">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU</text>
+        <text class="lily-words small" x="-280" y="185">LOVE YOU MORE ✦ ALWAYS AND FOREVER ✦ LOVE YOU MORE ✦</text>
+        <text class="lily-words" x="-390" y="215">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU</text>
+        <text class="lily-words big" x="160" y="270">LOVE</text>
+        <text class="lily-words" x="-360" y="305">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU</text>
+        <text class="lily-words small" x="-320" y="335">BABY ✦ YOU ARE MY LIGHT ✦ BABY ✦ YOU ARE MY LIGHT ✦</text>
+        <text class="lily-words" x="-420" y="365">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU</text>
+        <text class="lily-words big" x="260" y="415">BABY</text>
+        <text class="lily-words" x="-350" y="455">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU</text>
+        <text class="lily-words small" x="-300" y="485">LOLITA ✦ MY LOVE ✦ LOLITA ✦ MY LOVE ✦ LOLITA</text>
+        <text class="lily-words" x="-410" y="515">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU</text>
+        <text class="lily-words small" x="-280" y="545">EVERY BEAT IS YOURS ✦ EVERY BEAT IS YOURS ✦</text>
+        <text class="lily-words" x="-380" y="575">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU</text>
+        <text class="lily-words small" x="-310" y="605">LOVE ✦ BABY ✦ LOLITA ✦ LOVE ✦ BABY ✦ LOLITA</text>
+        <text class="lily-words" x="-420" y="635">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦ I LOVE YOU</text>
+      </g>
+      <g class="flowline delay">
+        <text class="lily-words small" x="-250" y="245">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text>
+        <text class="lily-words small" x="-370" y="395">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text>
+        <text class="lily-words small" x="-300" y="665">I LOVE YOU, MY HEART ✦ I LOVE YOU, MY HEART ✦</text>
+      </g>
+    </g>
+  </svg>
+  <div class="sparkles" aria-hidden="true"></div>
   <div class="words"><span>I LOVE YOU, MY HEART&nbsp;&nbsp; ✦ &nbsp;&nbsp;I LOVE YOU, MY HEART&nbsp;&nbsp; ✦ &nbsp;&nbsp;</span></div>
   <div class="names">LOVE&nbsp;&nbsp; · &nbsp;&nbsp;BABY&nbsp;&nbsp; · &nbsp;&nbsp;LOLITA</div>
 </main>
