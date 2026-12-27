@@ -3,49 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#05030a">
-<title>LILY LOVE</title>
+<meta name="theme-color" content="#f4f0eb">
+<meta name="description" content="A bouquet made for Lolita.">
+<title>For Lolita</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05030a}
-body{font-family:Georgia,serif}
-.scene{position:relative;width:100%;height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#251020 0%,#100713 48%,#05030a 82%)}
-.art{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,680px);height:min(94svh,820px);animation:appear 1.8s ease both}
-svg{width:100%;height:100%;overflow:visible}
-.petal-text{font:600 10px Georgia,serif;letter-spacing:1.05px;fill:#fff4fa;filter:url(#glow);opacity:.98}
-.petal-flow{animation:flow 7s linear infinite;transform-box:fill-box;transform-origin:center;will-change:transform;}
-.petal-text.pink{fill:#ffabd0}.petal-text.rose{fill:#ffd0e5;opacity:.9}
-.leaf-text{font:600 8px Georgia,serif;letter-spacing:.8px;fill:#f4c8dd;filter:url(#soft)}
-.center-word{font:700 16px Georgia,serif;letter-spacing:2px;fill:#fff8fc;text-anchor:middle;filter:url(#glow)}
-.vein{fill:none;stroke:#ffb1d5;stroke-opacity:.35;stroke-width:1}
-.particle{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe5f2;box-shadow:0 0 10px 3px #ff82bc;animation:twinkle 4s ease-in-out infinite}
-@keyframes appear{from{opacity:0;transform:translate(-50%,-47%) scale(.96);filter:brightness(.3)}to{opacity:1;transform:translate(-50%,-50%) scale(1);filter:brightness(1)}}
-@keyframes flow{from{transform:translate3d(-10px,0,0)}to{transform:translate3d(10px,0,0)}}
-@keyframes twinkle{0%,100%{opacity:.08;transform:scale(.5)}50%{opacity:.9;transform:scale(1.3)}}
-@media(max-height:650px){.art{height:88svh}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+:root{color-scheme:light;--paper:#f4f0eb;--ink:#292522;--muted:#82766e;--line:#ded5cd}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--paper)}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.page{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(28px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom));}
+.card{width:min(100%,560px);display:flex;flex-direction:column;align-items:center;animation:reveal 900ms ease-out both}
+.eyebrow{font:500 9px/1.4 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin:0 0 15px}
+h1{font-size:clamp(38px,9vw,54px);font-weight:400;line-height:1;margin:0 0 23px;letter-spacing:.015em}
+.photo-frame{width:100%;height:min(64svh,690px);min-height:390px;overflow:hidden;background:#e6ded6;position:relative}
+.photo{width:100%;height:100%;display:block;object-fit:cover;object-position:center 48%}
+.photo-frame:after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.26);pointer-events:none}
+.caption{margin:22px 0 0;font:400 12px/1.6 Arial,sans-serif;letter-spacing:.12em;color:var(--muted);text-align:center}
+.rule{width:34px;height:1px;background:#b9a79a;margin:18px auto 0}
+@keyframes reveal{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:700px){.photo-frame{height:min(66svh,700px)}}
+@media(max-height:620px){.page{padding-top:18px;padding-bottom:18px}.eyebrow{margin-bottom:9px}h1{margin-bottom:14px;font-size:36px}.photo-frame{height:58svh;min-height:260px}.caption{margin-top:13px}.rule{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}}
 </style>
 </head>
 <body>
-<main class="scene">
-<div class="art"><svg id="garden" viewBox="0 0 600 760" role="img" aria-label="Three lilies made from flowing text">
-<defs>
-<filter id="glow" x="-80%" y="-100%" width="260%" height="300%"><feGaussianBlur stdDeviation="2.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<filter id="soft" x="-70%" y="-100%" width="240%" height="300%"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<radialGradient id="halo"><stop stop-color="#ff9acb" stop-opacity=".2"/><stop offset="1" stop-color="#ff9acb" stop-opacity="0"/></radialGradient>
-</defs>
-<ellipse cx="300" cy="355" rx="245" ry="285" fill="url(#halo)"/>
-<g id="flowers"></g>
-</svg></div>
+<main class="page">
+<section class="card" aria-label="A bouquet for Lolita">
+<p class="eyebrow">A little something for</p>
+<h1>Lolita</h1>
+<div class="photo-frame">
+<img class="photo" src="https://images.unsplash.com/photo-1793692631757-5735c4bed93b?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1800" alt="An elegant bouquet of white lilies and soft pink flowers" fetchpriority="high">
+</div>
+<p class="caption">With love, just for you.</p>
+<div class="rule" aria-hidden="true"></div>
+</section>
 </main>
-<script>
-(()=>{
-const NS='http://www.w3.org/2000/svg',svg=document.getElementById('garden'),root=document.getElementById('flowers');let serial=0;
-function node(tag,attrs,parent=root){const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs||{}))n.setAttribute(k,v);parent.appendChild(n);return n}
-function shape(cx,cy,angle,len,w,bend,scale){const a=angle*Math.PI/180,ux=Math.sin(a),uy=-Math.cos(a),vx=Math.cos(a),vy=Math.sin(a),L=[],R=[];for(let i=0;i<=48;i++){const t=i/48,b=Math.sin(Math.PI*t)*bend*scale,ww=Math.pow(Math.sin(Math.PI*t),.78)*w*scale,x=cx+ux*t*len*scale+vx*b,y=cy+uy*t*len*scale+vy*b;L.push([x-vx*ww,y-vy*ww]);R.push([x+vx*ww,y+vy*ww])}return L.concat(R.reverse())}
-function textPetal(points,seed,kind){const id='petal-'+(++serial),clip=node('clipPath',{id,clipPathUnits:'userSpaceOnUse'},svg.querySelector('defs'));node('polygon',{points:points.map(p=>p.join(',')).join(' ')},clip);const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),g=node('g',{'clip-path':'url(#'+id+')',class:'petal-flow'}),step=kind==='inner'?12:13,phrase=seed%2?'I LOVE YOU  ✧  MY HEART  ':'MY HEART  •  I LOVE YOU  ';let row=0;for(let y=minY+step*.55;y<maxY;y+=step){const t=node('text',{x:minX-18,y:y+3,class:'petal-text '+(row%3===0?'pink':row%3===1?'rose':''),'font-size':kind==='inner'?9.5:10.2},g);t.textContent=phrase.repeat(Math.ceil((maxX-minX)/120)+4);row++}node('polygon',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#ffd6e9','stroke-opacity':kind==='inner'?.30:.42,'stroke-width':kind==='inner'?1:1.35,filter:'url(#soft)'})}
-function flower(cx,cy,scale,seed,label){const back=[[-66,164,29],[-33,190,33],[0,205,35],[33,190,33],[66,164,29]];back.forEach(([a,l,w],i)=>textPetal(shape(cx,cy,a,l,w,i%2?7:-7,scale),seed+i,'outer'));const front=[[-108,142,36],[-58,171,42],[0,180,43],[58,171,42],[108,142,36]];front.forEach(([a,l,w],i)=>textPetal(shape(cx,cy+5*scale,a,l,w,i%2?-8:8,scale),seed+10+i,'inner'));node('ellipse',{cx,cy:cy+4*scale,rx:19*scale,ry:13*scale,fill:'#ff9fc9','fill-opacity':'.22',stroke:'#ffe4f1','stroke-opacity':'.8','stroke-width':1.4,filter:'url(#glow)'});const word=node('text',{x:cx,y:cy+9*scale,class:'center-word','font-size':15*scale});word.textContent=label}
-flower(300,258,1.02,20,'LOVE');flower(150,472,.76,4,'BABY');flower(450,472,.76,12,'LOLITA');
-const scene=document.querySelector('.scene');for(let i=0;i<22;i++){const p=document.createElement('i');p.className='particle';p.style.left=(7+(i*37)%86)+'%';p.style.top=(12+(i*53)%75)+'%';p.style.animationDelay=(-i*.43)+'s';p.style.animationDuration=(3+(i%5)*.8)+'s';scene.appendChild(p)}
-})();
-</script>
-</body></html>
+</body>
+</html>
